@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flores Amarillas Perfectas - Vega</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at center, #0a1128 0%, #02040a 100%);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .btn-click {
+            padding: 16px 36px;
+            font-size: 20px;
+            font-weight: bold;
+            color: white;
+            background: linear-gradient(45deg, #007bff, #00bfff);
+            border: 2px solid #ffffff;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 191, 255, 0.6);
+            z-index: 100;
+            outline: none;
+        }
+
+        #escenaContainer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            max-width: 600px;
+            max-height: 700px;
+        }
+
+        .star {
+            fill: #ffffff;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+
+    <button class="btn-click" id="btnIniciar">CLICK AQUÍ</button>
+
+    <div id="escenaContainer">
+        <svg viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <linearGradient id="gradTallo" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" stop-color="#0f343a" />
+                    <stop offset="100%" stop-color="#216a76" />
+                </linearGradient>
+                <linearGradient id="gradHojaVerde" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4caf50" />
+                    <stop offset="100%" stop-color="#1b5e20" />
+                </linearGradient>
+                <linearGradient id="gradHojaOscura" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#0a525d" />
+                    <stop offset="100%" stop-color="#021a1e" />
+                </linearGradient>
+                <linearGradient id="gradPetalo" x1="0%" y1="0%" x2="0%" y2="100%">
+                    <stop offset="0%" stop-color="#fff176" />
+                    <stop offset="100%" stop-color="#fbc02d" />
+                </linearGradient>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="3" result="blur" />
+                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                </filter>
+            </defs>
+
+            <g id="capaEstrellas"></g>
+
+            <path d="M 0 700 Q 150 670 300 700 T 600 700 L 600 700 L 0 700 Z" fill="#030c12" />
+
+            <g id="jardin">
+                <path class="hoja-base" d="M 300 700 Q 150 600 120 500 Q 200 520 300 700" fill="url(#gradHojaOscura)" />
+                <path class="hoja-base" d="M 300 700 Q 450 610 480 520 Q 400 540 300 700" fill="url(#gradHojaOscura)" />
+                <path class="hoja-base" d="M 300 700 Q 220 550 200 450 Q 270 490 300 700" fill="url(#gradHojaOscura)" />
+                <path class="hoja-base" d="M 300 700 Q 380 560 400 460 Q 330 500 300 700" fill="url(#gradHojaOscura)" />
+
+                <g class="estructura-flor">
+                    <path class="tallo" d="M 300 700 Q 250 500 180 380" stroke="url(#gradTallo)" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <path class="hoja" d="M 270 580 Q 210 540 200 520 Q 240 550 270 580" fill="url(#gradHojaVerde)" />
+                    <path class="hoja" d="M 230 470 Q 170 440 150 410 Q 190 440 230 470" fill="url(#gradHojaVerde)" />
+                    
+                    <g class="cabeza-flor" transform="translate(180, 380)">
+                        <ellipse cx="-25" cy="0" rx="25" ry="14" fill="url(#gradPetalo)" transform="rotate(-30)" />
+                        <ellipse cx="25" cy="0" rx="25" ry="14" fill="url(#gradPetalo)" transform="rotate(30)" />
+                        <ellipse cx="0" cy="-25" rx="14" ry="25" fill="url(#gradPetalo)" />
+                        <ellipse cx="-18" cy="-18" rx="22" ry="14" fill="url(#gradPetalo)" transform="rotate(-15)" />
+                        <ellipse cx="18" cy="-18" rx="22" ry="14" fill="url(#gradPetalo)" transform="rotate(15)" />
+                        <circle cx="0" cy="0" r="14" fill="#f57c00" />
+                    </g>
+                </g>
+
+                <g class="estructura-flor">
+                    <path class="tallo" d="M 300 700 Q 350 520 420 350" stroke="url(#gradTallo)" stroke-width="7" fill="none" stroke-linecap="round"/>
+                    <path class="hoja" d="M 330 590 Q 400 560 420 530 Q 370 560 330 590" fill="url(#gradHojaVerde)" />
+                    <path class="hoja" d="M 370 460 Q 440 440 470 400 Q 410 430 370 460" fill="url(#gradHojaVerde)" />
+                    
+                    <g class="cabeza-flor" transform="translate(420, 350)">
+                        <ellipse cx="-25" cy="0" rx="25" ry="14" fill="url(#gradPetalo)" transform="rotate(-15)" />
+                        <ellipse cx="25" cy="0" rx="25" ry="14" fill="url(#gradPetalo)" transform="rotate(15)" />
+                        <ellipse cx="0" cy="-25" rx="14" ry="25" fill="url(#gradPetalo)" />
+                        <ellipse cx="-18" cy="-18" rx="22" ry="14" fill="url(#gradPetalo)" transform="rotate(-5)" />
+                        <ellipse cx="18" cy="-18" rx="22" ry="14" fill="url(#gradPetalo)" transform="rotate(5)" />
+                        <circle cx="0" cy="0" r="14" fill="#f57c00" />
+                    </g>
+                </g>
+
+                <g class="estructura-flor">
+                    <path class="tallo" d="M 300 700 Q 310 450 300 220" stroke="url(#gradTallo)" stroke-width="8" fill="none" stroke-linecap="round"/>
+                    <path class="hoja" d="M 305 520 Q 240 480 230 450 Q 270 480 305 520" fill="url(#gradHojaVerde)" />
+                    <path class="hoja" d="M 302 400 Q 370 360 380 330 Q 340 360 302 400" fill="url(#gradHojaVerde)" />
+                    <path class="hoja" d="M 301 310 Q 240 270 235 240 Q 270 270 301 310" fill="url(#gradHojaVerde)" />
+                    
+                    <g class="cabeza-flor" transform="translate(300, 220)">
+                        <ellipse cx="-28" cy="0" rx="28" ry="15" fill="url(#gradPetalo)" transform="rotate(-10)" />
+                        <ellipse cx="25" cy="0" rx="28" ry="15" fill="url(#gradPetalo)" transform="rotate(10)" />
+                        <ellipse cx="0" cy="-28" rx="15" ry="28" fill="url(#gradPetalo)" />
+                        <ellipse cx="-19" cy="-20" rx="24" ry="15" fill="url(#gradPetalo)" transform="rotate(-5)" />
+                        <ellipse cx="19" cy="-20" rx="24" ry="15" fill="url(#gradPetalo)" transform="rotate(5)" />
+                        <circle cx="0" cy="0" r="16" fill="#f57c00" />
+                    </g>
+                </g>
+            </g>
+
+            <g id="luciernagas"></g>
+        </svg>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+
+    <script>
+        const boton = document.getElementById('btnIniciar');
+        const capaEstrellas = document.getElementById('capaEstrellas');
+        const capaLuciernagas = document.getElementById('luciernagas');
+
+        // Crear estrellas fijas
+        for (let i = 0; i < 60; i++) {
+            const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            circle.setAttribute("cx", Math.random() * 600);
+            circle.setAttribute("cy", Math.random() * 450);
+            circle.setAttribute("r", Math.random() * 1.5 + 0.5);
+            circle.setAttribute("class", "star");
+            capaEstrellas.appendChild(circle);
+        }
+
+        // CORRECCIÓN: Configuración inicial sin depender de drawSVG
+        gsap.set(".hoja-base", { scaleY: 0, transformOrigin: "bottom center" });
+        gsap.set(".tallo", { strokeDasharray: 1000, strokeDashoffset: 1000 });
+        gsap.set(".hoja", { scale: 0, transformOrigin: "left bottom" });
+        gsap.set(".cabeza-flor", { scale: 0, transformOrigin: "center center" });
+
+        boton.addEventListener('click', () => {
+            gsap.to(boton, { opacity: 0, scale: 0, duration: 0.4, onComplete: () => boton.remove() });
+
+            const timeline = gsap.timeline();
+
+            // 1. Crecen las hojas de la base
+            timeline.to(".hoja-base", { scaleY: 1, duration: 1.2, stagger: 0.2, ease: "power2.out" })
+            
+            // 2. Se dibujan los tallos hacia arriba
+            .to(".tallo", { strokeDashoffset: 0, duration: 2.5, stagger: 0.3, ease: "power1.inOut" }, "-=0.8")
+            
+            // 3. Crecen las hojas de los tallos
+            .to(".hoja", { scale: 1, duration: 1, stagger: 0.1, ease: "back.out(1.5)" }, "-=1.8")
+            
+            // 4. Se abren los pétalos amarillos
+            .to(".cabeza-flor", { scale: 1, duration: 1.4, stagger: 0.3, ease: "back.out(2)" }, "-=1.2")
+            
+            // 5. Inician las luces mágicas
+            .add(() => iniciarParticulas());
+        });
+
+        function iniciarParticulas() {
+            const puntosFlorales = [{x: 180, y: 380}, {x: 420, y: 350}, {x: 300, y: 220}];
+            
+            for (let i = 0; i < 25; i++) {
+                const foco = puntosFlorales[i % puntosFlorales.length];
+                const p = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                
+                p.setAttribute("cx", foco.x + (Math.random() - 0.5) * 60);
+                p.setAttribute("cy", foco.y + (Math.random() - 0.5) * 60);
+                p.setAttribute("r", Math.random() * 2.5 + 1.5);
+                p.setAttribute("fill", i % 2 === 0 ? "#4ef0ff" : "#ffeb3b");
+                p.setAttribute("filter", "url(#glow)");
+                p.setAttribute("opacity", "0.8");
+                
+                capaLuciernagas.appendChild(p);
+
+                gsap.to(p, {
+                    x: (Math.random() - 0.5) * 100,
+                    y: -Math.random() * 120 - 20,
+                    opacity: 0,
+                    duration: 2 + Math.random() * 2,
+                    repeat: -1,
+                    delay: Math.random() * 2,
+                    ease: "power1.out"
+                });
+            }
+            
+            gsap.to(".star", { opacity: 0.9, duration: 1, repeat: -1, yoyo: true, stagger: 0.1 });
+        }
+    </script>
+</body>
+</html>
